@@ -67,7 +67,7 @@ export function VoiceDesignView({
                   setDescription(tpl.description);
                   setText(tpl.sampleText);
                 }}
-                className="p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-zinc-400 dark:hover:border-zinc-600 text-left transition-colors"
+                className="p-3 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#11101a]/75 hover:border-zinc-400 dark:hover:border-fuchsia-400/40 text-left transition-colors"
               >
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
                   <Wand2 className="w-3.5 h-3.5 text-indigo-500" />
@@ -91,7 +91,7 @@ export function VoiceDesignView({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Describe the voice you want to create (age, pitch, timbre, emotion, pacing, accent)..."
-              className="w-full p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white resize-none"
+              className="w-full p-4 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#11101a]/80 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-fuchsia-500/60 resize-none"
             />
           </div>
 
@@ -117,7 +117,7 @@ export function VoiceDesignView({
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder="Enter the text your designed voice will speak..."
-              className="w-full p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 text-[15px] leading-relaxed text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white resize-none"
+              className="w-full p-4 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#11101a]/80 text-[15px] leading-relaxed text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-fuchsia-500/60 resize-none"
             />
           </div>
 
@@ -125,7 +125,7 @@ export function VoiceDesignView({
             <button
               type="submit"
               disabled={isGenerating || !text.trim() || !description.trim()}
-              className="px-5 py-2.5 rounded-xl text-sm font-medium bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 disabled:opacity-40 flex items-center gap-2 shadow-sm"
+              className="px-5 py-2.5 rounded-xl text-sm font-medium neon-cta hover:opacity-95 disabled:opacity-40 flex items-center gap-2 shadow-sm"
             >
               {isGenerating ? (
                 <>

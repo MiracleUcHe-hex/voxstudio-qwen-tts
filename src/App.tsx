@@ -295,7 +295,7 @@ export function App() {
   };
 
   return (
-    <div className="h-[100dvh] w-screen overflow-hidden flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
+    <div className="h-[100dvh] w-screen overflow-hidden flex flex-col bg-white dark:bg-[#07060a] text-zinc-900 dark:text-zinc-100">
       <MobileHeader
         colabHealth={colabHealth}
         isCheckingHealth={isCheckingHealth}
@@ -319,7 +319,7 @@ export function App() {
           onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
         />
 
-        <main className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden bg-white dark:bg-zinc-950">
+        <main className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden studio-atmosphere">
           {activeTab === 'tts' && (
             <TextToSpeechView
               text={text}
@@ -391,6 +391,7 @@ export function App() {
       <AudioPlayerBar
         currentTrack={currentTrack}
         isPlaying={isPlaying}
+        theme={theme}
         onTogglePlay={() => setIsPlaying((p) => !p)}
         onPlaybackEnded={() => setIsPlaying(false)}
       />

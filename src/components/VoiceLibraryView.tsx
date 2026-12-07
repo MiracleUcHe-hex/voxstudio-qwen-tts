@@ -114,10 +114,10 @@ export function VoiceLibraryView({
             return (
               <div
                 key={cv.id}
-                className={`p-4 rounded-2xl border transition-all flex flex-col justify-between bg-white dark:bg-zinc-900/60 ${
+                className={`p-4 rounded-2xl border transition-all flex flex-col justify-between bg-white dark:bg-[#11101a]/80 backdrop-blur-md ${
                   isSelected
-                    ? 'border-zinc-900 dark:border-white ring-1 ring-zinc-900 dark:ring-white'
-                    : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700'
+                    ? 'border-zinc-900 dark:border-fuchsia-400/60 ring-1 ring-zinc-900 dark:ring-fuchsia-400/40 dark:shadow-[0_0_20px_rgba(217,70,239,0.18)]'
+                    : 'border-zinc-200 dark:border-white/10 hover:border-zinc-300 dark:hover:border-fuchsia-500/35'
                 }`}
               >
                 <div>
@@ -173,10 +173,10 @@ export function VoiceLibraryView({
             return (
               <div
                 key={pv.id}
-                className={`p-4 rounded-2xl border transition-all flex flex-col justify-between bg-white dark:bg-zinc-900/60 ${
+                className={`p-4 rounded-2xl border transition-all flex flex-col justify-between bg-white dark:bg-[#11101a]/80 backdrop-blur-md ${
                   isSelected
-                    ? 'border-zinc-900 dark:border-white ring-1 ring-zinc-900 dark:ring-white'
-                    : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700'
+                    ? 'border-zinc-900 dark:border-fuchsia-400/60 ring-1 ring-zinc-900 dark:ring-fuchsia-400/40 dark:shadow-[0_0_20px_rgba(217,70,239,0.18)]'
+                    : 'border-zinc-200 dark:border-white/10 hover:border-zinc-300 dark:hover:border-fuchsia-500/35'
                 }`}
               >
                 <div>

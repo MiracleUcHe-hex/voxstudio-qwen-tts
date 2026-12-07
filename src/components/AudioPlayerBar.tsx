@@ -14,6 +14,7 @@ import { downloadAudioBlob } from '../lib/storage';
 interface AudioPlayerBarProps {
   currentTrack: HistoryItem | null;
   isPlaying: boolean;
+  theme: 'light' | 'dark';
   onTogglePlay: () => void;
   onPlaybackEnded: () => void;
 }
@@ -28,6 +29,7 @@ function formatTime(sec: number): string {
 export function AudioPlayerBar({
   currentTrack,
   isPlaying,
+  theme,
   onTogglePlay,
   onPlaybackEnded,
 }: AudioPlayerBarProps) {
@@ -126,7 +128,12 @@ export function AudioPlayerBar({
     const barCount = peaks.length;
     const gap = 2;
     const barWidth = Math.max(2, (width - gap * (barCount - 1)) / barCount);
-    const isDark = document.documentElement.classList.contains('dark');
+    const isDark = theme === 'dark';
+
+    const grad = ctx.createLinearGradient(0, 0, width, 0);
+    grad.addColorStop(0, '#f43f8e');
+    grad.addColorStop(0.5, '#d946ef');
+    grad.addColorStop(1, '#6366f1');
 
     peaks.forEach((p, idx) => {
       const x = idx * (barWidth + gap);
@@ -135,19 +142,20 @@ export function AudioPlayerBar({
       const ratio = idx / barCount;
       const played = ratio <= progress;
 
-      ctx.fillStyle = played
-        ? isDark
-          ? '#ffffff'
-          : '#0f0f10'
-        : isDark
-        ? '#3f3f46'
-        : '#d4d4d8';
+      if (played) {
+        ctx.fillStyle = isDark ? grad : '#0f0f10';
+        ctx.shadowColor = isDark ? 'rgba(217, 70, 239, 0.45)' : 'transparent';
+        ctx.shadowBlur = isDark ? 6 : 0;
+      } else {
+        ctx.fillStyle = isDark ? 'rgba(168, 85, 247, 0.22)' : '#d4d4d8';
+        ctx.shadowBlur = 0;
+      }
 
       ctx.beginPath();
       ctx.roundRect(x, y, barWidth, barH, 2);
       ctx.fill();
     });
-  }, [peaks, currentTime, duration]);
+  }, [peaks, currentTime, duration, theme]);
 
   const handleSeek = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
@@ -174,15 +182,15 @@ export function AudioPlayerBar({
 
   if (!currentTrack) {
     return (
-      <footer className="h-12 sm:h-16 shrink-0 border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 sm:px-6 flex items-center justify-between text-xs text-zinc-400 dark:text-zinc-500">
+      <footer className="h-12 sm:h-16 shrink-0 border-t border-zinc-200 dark:border-white/10 bg-white dark:bg-[#0b0a11]/95 px-4 sm:px-6 flex items-center justify-between text-xs text-zinc-400 dark:text-zinc-500">
         <span className="truncate">No audio loaded yet — generate speech to preview &amp; download WAV.</span>
-        <span className="hidden sm:inline font-mono shrink-0 ml-3">24 kHz WAV · Qwen3-TTS</span>
+        <span className="hidden sm:inline font-mono shrink-0 ml-3 dark:text-fuchsia-300/60">24 kHz WAV · Qwen3-TTS</span>
       </footer>
     );
   }
 
   return (
-    <footer className="h-16 sm:h-20 shrink-0 border-t border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md px-3 sm:px-5 flex items-center gap-2.5 sm:gap-5">
+    <footer className="h-16 sm:h-20 shrink-0 border-t border-zinc-200 dark:border-white/10 bg-white/95 dark:bg-[#0b0a11]/95 backdrop-blur-xl px-3 sm:px-5 flex items-center gap-2.5 sm:gap-5">
       {objectUrl && (
         <audio
           ref={audioRef}
@@ -222,7 +230,7 @@ export function AudioPlayerBar({
 
         <button
           onClick={onTogglePlay}
-          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 flex items-center justify-center hover:scale-105 transition-transform shadow-sm"
+          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-zinc-950 dark:bg-gradient-to-br dark:from-pink-500 dark:via-fuchsia-600 dark:to-violet-600 text-white flex items-center justify-center hover:scale-105 transition-transform shadow-sm dark:shadow-[0_0_20px_rgba(217,70,239,0.45)]"
         >
           {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
         </button>

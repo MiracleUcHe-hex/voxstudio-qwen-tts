@@ -180,14 +180,14 @@ export function VoiceCloningView({
         {/* Clone Creator Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Left: Reference Audio + Metadata */}
-          <div className="p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 space-y-4">
+          <div className="p-5 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#11101a]/80 backdrop-blur-md space-y-4">
             <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
               1. Reference Audio Sample
             </h2>
 
             <div className="grid grid-cols-2 gap-3">
-              <label className="flex flex-col items-center justify-center p-4 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-700 hover:border-zinc-500 dark:hover:border-zinc-500 cursor-pointer text-center transition-colors">
-                <Upload className="w-5 h-5 text-zinc-500 mb-1.5" />
+              <label className="flex flex-col items-center justify-center p-4 rounded-xl border border-dashed border-zinc-300 dark:border-white/15 hover:border-zinc-500 dark:hover:border-fuchsia-400/50 cursor-pointer text-center transition-colors">
+                <Upload className="w-5 h-5 text-zinc-500 dark:text-zinc-400 mb-1.5" />
                 <span className="text-xs font-medium text-zinc-800 dark:text-zinc-200">
                   Upload Audio
                 </span>
@@ -203,21 +203,25 @@ export function VoiceCloningView({
               <button
                 type="button"
                 onClick={isRecording ? stopRecording : startRecording}
-                className={`flex flex-col items-center justify-center p-4 rounded-xl border text-center transition-colors ${
+                className={`flex flex-col items-center justify-center p-4 rounded-xl border text-center transition-all ${
                   isRecording
-                    ? 'border-red-500 bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400'
-                    : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600'
+                    ? 'border-pink-500 bg-pink-50 dark:bg-pink-500/15 text-pink-600 dark:text-pink-300 shadow-[0_0_24px_rgba(244,63,142,0.3)]'
+                    : 'border-zinc-200 dark:border-white/10 hover:border-zinc-400 dark:hover:border-fuchsia-400/50'
                 }`}
               >
                 {isRecording ? (
                   <>
-                    <Square className="w-5 h-5 fill-current mb-1.5 animate-pulse" />
+                    <div className="w-9 h-9 rounded-full bg-pink-500 text-white flex items-center justify-center mb-1.5 animate-pulse shadow-[0_0_18px_rgba(244,63,142,0.65)]">
+                      <Square className="w-4 h-4 fill-current" />
+                    </div>
                     <span className="text-xs font-semibold">Stop ({recordSeconds}s)</span>
                     <span className="text-[10px] opacity-80 mt-0.5">Recording...</span>
                   </>
                 ) : (
                   <>
-                    <Mic className="w-5 h-5 text-zinc-500 mb-1.5" />
+                    <div className="w-9 h-9 rounded-full bg-zinc-100 dark:bg-gradient-to-br dark:from-pink-500/30 dark:to-violet-600/40 dark:border dark:border-fuchsia-400/40 flex items-center justify-center mb-1.5 dark:shadow-[0_0_20px_rgba(192,38,211,0.35)]">
+                      <Mic className="w-4 h-4 text-zinc-700 dark:text-pink-300" />
+                    </div>
                     <span className="text-xs font-medium text-zinc-800 dark:text-zinc-200">
                       Record Mic
                     </span>
@@ -299,7 +303,7 @@ export function VoiceCloningView({
           </div>
 
           {/* Right: Test Clone Immediately */}
-          <div className="p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 flex flex-col justify-between space-y-4">
+          <div className="p-5 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#11101a]/80 backdrop-blur-md flex flex-col justify-between space-y-4">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
@@ -341,7 +345,7 @@ export function VoiceCloningView({
               type="button"
               disabled={isGenerating || !refAudioBlob || !testText.trim()}
               onClick={handleTest}
-              className="w-full py-2.5 rounded-xl text-sm font-medium bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 disabled:opacity-40 flex items-center justify-center gap-2"
+              className="w-full py-2.5 rounded-xl text-sm font-medium neon-cta hover:opacity-95 disabled:opacity-40 flex items-center justify-center gap-2"
             >
               {isGenerating ? (
                 <>

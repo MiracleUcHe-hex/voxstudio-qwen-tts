@@ -119,7 +119,7 @@ export function setSavedColabUrl(url: string): void {
 
 export function getSavedTheme(): 'light' | 'dark' {
   const val = localStorage.getItem(LS_THEME);
-  return val === 'dark' ? 'dark' : 'light';
+  return val === 'light' ? 'light' : 'dark';
 }
 
 export function setSavedTheme(theme: 'light' | 'dark'): void {

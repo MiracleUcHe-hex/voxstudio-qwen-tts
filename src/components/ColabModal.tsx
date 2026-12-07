@@ -66,7 +66,7 @@ export function ColabModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-      <div className="w-full max-w-lg rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-2xl overflow-hidden">
+      <div className="w-full max-w-lg rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#0e0c16] shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
@@ -110,7 +110,7 @@ export function ColabModal({
               <button
                 type="submit"
                 disabled={testing}
-                className="px-4 py-2.5 rounded-xl text-sm font-medium bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 disabled:opacity-50 flex items-center gap-2 shrink-0 transition-opacity"
+                className="px-4 py-2.5 rounded-xl text-sm font-medium neon-cta hover:opacity-95 disabled:opacity-50 flex items-center gap-2 shrink-0 transition-opacity"
               >
                 {testing ? (
                   <>

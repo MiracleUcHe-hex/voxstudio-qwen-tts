@@ -92,6 +92,44 @@ export function TextToSpeechView({
             )}
           </div>
 
+          {/* Neon Voice Spectrum Banner */}
+          <div className="mb-4 relative overflow-hidden rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50/80 dark:bg-[#0e0c18]/85 px-4 py-3.5 backdrop-blur-md">
+            <div className="hidden dark:block pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(236,72,153,0.18),rgba(124,58,237,0.08)_50%,transparent_75%)]" />
+            <div className="relative flex items-center justify-between gap-4">
+              <div className="flex items-center gap-2 min-w-0">
+                <span
+                  className={`w-2 h-2 rounded-full shrink-0 ${
+                    isGenerating
+                      ? 'bg-pink-500 animate-ping'
+                      : isConnected
+                      ? 'bg-emerald-400 shadow-[0_0_8px_#10b981]'
+                      : 'bg-zinc-400 dark:bg-zinc-600'
+                  }`}
+                />
+                <span className="text-[11px] font-mono text-zinc-600 dark:text-zinc-300 truncate">
+                  {isGenerating
+                    ? `Synthesizing with ${voiceName}...`
+                    : `${voiceName} · ${settings.modelSize} · ${settings.language}`}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-[3px] h-7 shrink-0" aria-hidden="true">
+                {[18, 28, 42, 68, 92, 100, 78, 96, 62, 44, 72, 88, 52, 30, 20].map((h, i) => (
+                  <span
+                    key={i}
+                    style={{
+                      height: `${Math.max(20, h)}%`,
+                      animationDelay: `${i * 75}ms`,
+                    }}
+                    className={`w-[3px] rounded-full bg-zinc-400 dark:bg-gradient-to-t dark:from-violet-500 dark:via-fuchsia-500 dark:to-pink-400 ${
+                      isGenerating ? 'animate-wave-bar-fast' : 'animate-wave-bar'
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+
           {/* Sample Script Chips */}
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <span className="text-[11px] font-medium text-zinc-400 dark:text-zinc-500 mr-1">
@@ -117,7 +155,7 @@ export function TextToSpeechView({
           </div>
 
           {/* Editor Card */}
-          <div className="flex-1 min-h-[280px] flex flex-col rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 shadow-2xs focus-within:border-zinc-400 dark:focus-within:border-zinc-600 transition-colors">
+          <div className="flex-1 min-h-[260px] flex flex-col rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#11101a]/80 backdrop-blur-md shadow-2xs focus-within:border-zinc-400 dark:focus-within:border-fuchsia-400/50 transition-colors">
             <textarea
               value={text}
               onChange={(e) => onChangeText(e.target.value)}
@@ -147,7 +185,7 @@ export function TextToSpeechView({
                   type="button"
                   disabled={isGenerating || !text.trim()}
                   onClick={onGenerate}
-                  className="px-5 py-2.5 rounded-xl text-sm font-medium bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2 shadow-sm transition-all"
+                  className="px-5 py-2.5 rounded-xl text-sm font-medium neon-cta hover:opacity-95 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2 shadow-sm transition-all"
                 >
                   {isGenerating ? (
                     <>
@@ -168,7 +206,7 @@ export function TextToSpeechView({
       </div>
 
       {/* Right Settings Panel */}
-      <aside className="w-full lg:w-88 shrink-0 border-t lg:border-t-0 lg:border-l border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/60 p-6 overflow-y-auto space-y-6">
+      <aside className="w-full lg:w-88 shrink-0 border-t lg:border-t-0 lg:border-l border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-[#0b0a11]/80 backdrop-blur-md p-6 overflow-y-auto space-y-6">
         <div className="flex items-center justify-between">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
             Voice & Settings
@@ -315,8 +353,8 @@ export function TextToSpeechView({
                   onClick={() => onChangeSettings({ ...settings, modelSize: size })}
                   className={`p-2.5 rounded-xl border text-left transition-all ${
                     active
-                      ? 'border-zinc-900 dark:border-white bg-white dark:bg-zinc-900 shadow-2xs'
-                      : 'border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:border-zinc-300 dark:hover:border-zinc-700'
+                      ? 'border-zinc-900 dark:border-fuchsia-400/50 bg-white dark:bg-fuchsia-500/10 shadow-2xs dark:shadow-[0_0_16px_rgba(217,70,239,0.16)]'
+                      : 'border-zinc-200 dark:border-white/10 text-zinc-500 hover:border-zinc-300 dark:hover:border-white/20'
                   }`}
                 >
                   <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 font-mono">
@@ -373,8 +411,8 @@ export function TextToSpeechView({
                   onClick={() => onChangeSettings({ ...settings, instruct: preset.instruct })}
                   className={`text-[11px] px-2 py-1 rounded-md border transition-colors ${
                     settings.instruct === preset.instruct
-                      ? 'border-zinc-900 bg-zinc-900 text-white dark:border-white dark:bg-white dark:text-zinc-950'
-                      : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900'
+                      ? 'border-zinc-900 bg-zinc-900 text-white dark:border-fuchsia-400/50 dark:bg-fuchsia-500/20 dark:text-pink-200'
+                      : 'border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/[0.06]'
                   }`}
                 >
                   {preset.label}

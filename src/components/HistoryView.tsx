@@ -89,17 +89,17 @@ export function HistoryView({
               return (
                 <div
                   key={item.id}
-                  className={`p-4 rounded-2xl border bg-white dark:bg-zinc-900/60 flex items-start justify-between gap-4 transition-colors ${
+                  className={`p-4 rounded-2xl border bg-white dark:bg-[#11101a]/80 backdrop-blur-md flex items-start justify-between gap-4 transition-colors ${
                     active
-                      ? 'border-zinc-900 dark:border-white'
-                      : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700'
+                      ? 'border-zinc-900 dark:border-fuchsia-400/60 dark:shadow-[0_0_20px_rgba(217,70,239,0.18)]'
+                      : 'border-zinc-200 dark:border-white/10 hover:border-zinc-300 dark:hover:border-fuchsia-500/35'
                   }`}
                 >
                   <div className="flex items-start gap-3.5 min-w-0 flex-1">
                     <button
                       type="button"
                       onClick={() => onPlayItem(item)}
-                      className="w-10 h-10 rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 flex items-center justify-center shrink-0 mt-0.5 hover:scale-105 transition-transform"
+                      className="w-10 h-10 rounded-full bg-zinc-950 dark:bg-gradient-to-br dark:from-pink-500 dark:via-fuchsia-600 dark:to-violet-600 text-white flex items-center justify-center shrink-0 mt-0.5 hover:scale-105 transition-transform dark:shadow-[0_0_16px_rgba(217,70,239,0.4)]"
                     >
                       {active && isPlaying ? (
                         <Pause className="w-4 h-4" />
