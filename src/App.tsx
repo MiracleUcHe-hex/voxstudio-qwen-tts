@@ -18,12 +18,10 @@ import {
   getAllHistory,
   getSavedColabUrl,
   getSavedSettings,
-  getSavedTheme,
   saveClonedVoice,
   saveHistoryItem,
   setSavedColabUrl,
   setSavedSettings,
-  setSavedTheme,
 } from './lib/storage';
 import {
   checkHealth,
@@ -48,7 +46,6 @@ interface Toast {
 
 export function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('tts');
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => getSavedTheme());
 
   const [colabUrl, setColabUrl] = useState<string>(() => getSavedColabUrl());
   const [colabHealth, setColabHealth] = useState<ColabHealth | null>(null);
@@ -77,14 +74,6 @@ export function App() {
       setToast((prev) => (prev?.id === id ? null : prev));
     }, 5000);
   }, []);
-
-  // Apply theme class to <html>
-  useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') root.classList.add('dark');
-    else root.classList.remove('dark');
-    setSavedTheme(theme);
-  }, [theme]);
 
   // Persist settings
   useEffect(() => {
@@ -295,13 +284,11 @@ export function App() {
   };
 
   return (
-    <div className="h-[100dvh] w-screen overflow-hidden flex flex-col bg-white dark:bg-[#07060a] text-zinc-900 dark:text-zinc-100">
+    <div className="h-[100dvh] w-screen overflow-hidden flex flex-col bg-[#07060a] text-zinc-100">
       <MobileHeader
         colabHealth={colabHealth}
         isCheckingHealth={isCheckingHealth}
         onOpenColabModal={() => setColabModalOpen(true)}
-        theme={theme}
-        onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
       />
 
       {/* Main Workspace */}
@@ -315,8 +302,6 @@ export function App() {
           colabHealth={colabHealth}
           isCheckingHealth={isCheckingHealth}
           onOpenColabModal={() => setColabModalOpen(true)}
-          theme={theme}
-          onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
         />
 
         <main className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden studio-atmosphere">
@@ -391,7 +376,6 @@ export function App() {
       <AudioPlayerBar
         currentTrack={currentTrack}
         isPlaying={isPlaying}
-        theme={theme}
         onTogglePlay={() => setIsPlaying((p) => !p)}
         onPlaybackEnded={() => setIsPlaying(false)}
       />

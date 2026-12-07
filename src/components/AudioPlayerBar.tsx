@@ -14,7 +14,6 @@ import { downloadAudioBlob } from '../lib/storage';
 interface AudioPlayerBarProps {
   currentTrack: HistoryItem | null;
   isPlaying: boolean;
-  theme: 'light' | 'dark';
   onTogglePlay: () => void;
   onPlaybackEnded: () => void;
 }
@@ -29,7 +28,6 @@ function formatTime(sec: number): string {
 export function AudioPlayerBar({
   currentTrack,
   isPlaying,
-  theme,
   onTogglePlay,
   onPlaybackEnded,
 }: AudioPlayerBarProps) {
@@ -128,7 +126,6 @@ export function AudioPlayerBar({
     const barCount = peaks.length;
     const gap = 2;
     const barWidth = Math.max(2, (width - gap * (barCount - 1)) / barCount);
-    const isDark = theme === 'dark';
 
     const grad = ctx.createLinearGradient(0, 0, width, 0);
     grad.addColorStop(0, '#f43f8e');
@@ -143,11 +140,11 @@ export function AudioPlayerBar({
       const played = ratio <= progress;
 
       if (played) {
-        ctx.fillStyle = isDark ? grad : '#0f0f10';
-        ctx.shadowColor = isDark ? 'rgba(217, 70, 239, 0.45)' : 'transparent';
-        ctx.shadowBlur = isDark ? 6 : 0;
+        ctx.fillStyle = grad;
+        ctx.shadowColor = 'rgba(217, 70, 239, 0.45)';
+        ctx.shadowBlur = 6;
       } else {
-        ctx.fillStyle = isDark ? 'rgba(168, 85, 247, 0.22)' : '#d4d4d8';
+        ctx.fillStyle = 'rgba(168, 85, 247, 0.22)';
         ctx.shadowBlur = 0;
       }
 
@@ -155,7 +152,7 @@ export function AudioPlayerBar({
       ctx.roundRect(x, y, barWidth, barH, 2);
       ctx.fill();
     });
-  }, [peaks, currentTime, duration, theme]);
+  }, [peaks, currentTime, duration]);
 
   const handleSeek = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;

@@ -6,7 +6,6 @@ const HISTORY_STORE = 'history';
 const CLONED_STORE = 'clonedVoices';
 
 const LS_COLAB_URL = 'voxstudio_colab_url';
-const LS_THEME = 'voxstudio_theme';
 const LS_SETTINGS = 'voxstudio_settings';
 
 function openDb(): Promise<IDBDatabase> {
@@ -115,15 +114,6 @@ export function setSavedColabUrl(url: string): void {
   } else {
     localStorage.setItem(LS_COLAB_URL, url);
   }
-}
-
-export function getSavedTheme(): 'light' | 'dark' {
-  const val = localStorage.getItem(LS_THEME);
-  return val === 'light' ? 'light' : 'dark';
-}
-
-export function setSavedTheme(theme: 'light' | 'dark'): void {
-  localStorage.setItem(LS_THEME, theme);
 }
 
 export function getSavedSettings(): GenerationSettings {

@@ -48,7 +48,7 @@ export function ColabModal({
     e.preventDefault();
     const normalized = normalizeBaseUrl(inputUrl);
     if (!normalized) {
-      setError('Paste your ngrok static URL (e.g. https://your-app.ngrok-free.app) or trycloudflare.com URL.');
+      setError('Paste the https://xxxx.trycloudflare.com URL printed in Colab Cell 3.');
       return;
     }
     setTesting(true);
@@ -78,7 +78,7 @@ export function ColabModal({
                 Google Colab GPU Connection
               </h2>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Connect via permanent ngrok domain or Cloudflare Quick Tunnel
+                Connect via free Cloudflare Quick Tunnel (trycloudflare.com)
               </p>
             </div>
           </div>
@@ -103,7 +103,7 @@ export function ColabModal({
                   type="url"
                   value={inputUrl}
                   onChange={(e) => setInputUrl(e.target.value)}
-                  placeholder="https://your-studio.ngrok-free.app"
+                  placeholder="https://something-random.trycloudflare.com"
                   className="w-full pl-9 pr-3 py-2.5 text-sm font-mono rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white"
                 />
               </div>
@@ -205,10 +205,10 @@ export function ColabModal({
                   Go to <strong>Runtime → Change runtime type</strong> and select a GPU (<strong>T4</strong>, <strong>L4</strong>, or <strong>A100</strong>).
                 </li>
                 <li>
-                  Click <strong>Runtime → Run all</strong>. Choose <code className="font-mono">ngrok</code> in Cell 4 with your free static domain (permanent URL—paste once forever!) or <code className="font-mono">cloudflare</code> (no account needed).
+                  Click <strong>Runtime → Run all</strong>. It installs <code className="font-mono">qwen-tts</code>, starts FastAPI, and opens a free <strong>Cloudflare Quick Tunnel</strong> (no account or token needed).
                 </li>
                 <li>
-                  Copy the printed HTTPS URL from Cell 4 and paste it above.
+                  Copy the printed <code className="font-mono">https://...trycloudflare.com</code> URL from Cell 3 and paste it above.
                 </li>
               </ol>
             )}
